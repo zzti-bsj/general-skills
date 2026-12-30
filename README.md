@@ -40,4 +40,6 @@ hermes skills install zzti-bsj/general-skills/skills/<skill-name>
 git -c http.proxy=http://127.0.0.1:7897 fetch origin
 ```
 
-本仓库已配置 repo 级 `http.proxy = http://127.0.0.1:7897`，clone/push 直接可用；代理偶发抖动时多试几次即可。`api.github.com` 直连可达，可用于免 clone 的读写校验。
+本仓库已配置 repo 级 `http.proxy = http://127.0.0.1:7897`，clone/push 直接可用；代理偶发抖动（SSL_ERROR_SYSCALL）时**多试几次即可**（实测第 5 次成功）。`api.github.com` 直连可达，可用于免 clone 的读写校验。
+
+**已知坑**：`raw.githubusercontent.com` 直连和走代理都不通，因此 `hermes skills install zzti-bsj/general-skills/...`（hub 会从 raw 域名拉文件）会卡死重试直至超时——在本机同步/更新 skill 一律走 git pull，不要用 hub install。`hermes skills inspect` 走 API 可正常预览。
