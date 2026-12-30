@@ -24,6 +24,24 @@ hermes skills search <关键词>
 hermes skills install zzti-bsj/general-skills/skills/<skill-name>
 ```
 
+## 本机各 Agent 环境的安装位置
+
+本机统一做法：skill 实体只存一份在共享目录 `~/.agents/skills/`，需要单独目录的客户端用符号链接接入（与 lark-* 系列一致）：
+
+| 环境 | 发现路径 | 本机接入方式 |
+|---|---|---|
+| **ZCode** (`zcode` CLI / ZCode.app) | 优先 `~/.zcode/skills/`，其次 `~/.agents/skills/`（原生扫描）；description 上限 1024 字符 | 无需额外操作：实体放 `~/.agents/skills/<name>/` 即被 `zcode skills list` 发现（来源显示 `user/agents`） |
+| **Claude Code** (`claude` CLI) | `~/.claude/skills/<name>/` | `~/.claude/skills/<name>` → 软链 `../../.agents/skills/<name>` |
+| **Hermes**（本 profile） | `~/.hermes/profiles/skill-manager/skills/` | 需要时从本仓库 clone/pull 后复制或直接引用 |
+
+更新流程（sync 命令）：
+
+```bash
+cd /Users/bsj/Project/general-skills && git pull
+cp -R skills/<name> ~/.agents/skills/<name>      # ZCode/共享
+# ~/.claude/skills/<name> 是软链会自动跟随，无需重复拷
+```
+
 ## 管理约定（@skill-manager 执行）
 
 1. **新增**：skill 目录放入 `skills/<name>/`，frontmatter `name` 与目录名一致，并在 `INDEX.md` 登记一行。
